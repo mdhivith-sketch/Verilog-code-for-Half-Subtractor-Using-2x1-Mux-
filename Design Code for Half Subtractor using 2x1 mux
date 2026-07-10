@@ -1,0 +1,24 @@
+//design code for 2x1 mux
+module mux2x1_gate(i0,i1,s,y);
+input i0,i1,s;
+output y;
+
+wire s_bar,w1,w2;
+not(s_bar,s);
+and(w1,i0,s_bar);
+and(w2,i1,s);
+or(y,w1,w2);
+
+endmodule
+
+//design code for halfsubtractor using 2x1 mux
+module halfsubtractor_using_mux(a,b,difference,borrow);
+input a,b;
+output difference,borrow;
+
+wire b_bar;
+not(b_bar,b);
+mux2x1_gate M1(b,b_bar,a,difference);
+mux2x1_gate M2(b,1'b0,a,borrow);
+
+endmodule

@@ -1,0 +1,22 @@
+//test bench
+module tb_halfsubtractor_using_mux;
+
+reg a,b;
+wire difference,borrow;
+halfsubtractor_using_mux A1(a,b,difference,borrow);
+
+initial begin
+  //TO Open EPWave after run in EDA playground
+         $dumpfile("dump.vcd");
+         $dumpvars(0,tb_halfsubtractor_using_mux);
+
+         $monitor("a=%b b=%b difference=%b borrow=%b",
+              a,b,difference,borrow);
+
+        a=0; b=0;
+    #10;a=0; b=1;
+    #10;a=1; b=0;
+    #10;a=1; b=1;
+    #10;$finish;
+end
+endmodule
